@@ -12,11 +12,6 @@ typeset -U path PATH
 path=("$ZSHRC_CONFIG_DIR/bin" "$N_PREFIX/bin" "$HOME/.local/go/bin" "$HOME/.local/bin" $path)
 export PATH
 
-# Send GUI apps launched from SSH to the TigerVNC session by default.
-if [[ -z "$DISPLAY" ]] && pgrep -u "$USER" -f 'Xvnc.*:1' >/dev/null 2>&1; then
-  export DISPLAY=:1
-fi
-
 # fastAI.
 export FASTAI_DEFAULT_PROVIDER="${FASTAI_DEFAULT_PROVIDER:-openrouter}"
 export FASTAI_DEFAULT_MODEL="${FASTAI_DEFAULT_MODEL:-deepseek/deepseek-v4-flash}"
