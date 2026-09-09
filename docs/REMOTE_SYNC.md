@@ -31,6 +31,10 @@ The remote installer then handles dependency prompts, optional timezone setup,
 backups, links for zsh, tmux, and Neovim config, and the optional 10-minute
 zshupdate cron job.
 
+Run `zshsetup` with a normal remote login user. The installer uses sudo only
+for required system changes. Starship installs through Homebrew when available.
+Its fallback installer uses `~/.local/bin` and does not request sudo.
+
 ## Local Function
 
 The local zsh function lives at:

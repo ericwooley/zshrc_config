@@ -42,7 +42,8 @@ curl -fsSL https://raw.githubusercontent.com/ericwooley/zshrc_config/main/bootst
 
 The bootstrap installer clones this repo directly into `~/.zshrc_config`, then
 runs `install.sh`. The installer asks whether to add the optional 10-minute zsh
-config update cron job. If `~/.zshrc_config` already exists, it is moved to:
+config update cron job. Run the bootstrap as your login user. Do not run the
+full installer with sudo. If `~/.zshrc_config` already exists, it is moved to:
 
 ```text
 ~/.zsh_config.bak

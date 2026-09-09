@@ -265,8 +265,27 @@ prepare_homebrew_dependencies() {
 }
 
 install_starship() {
-  if ! command -v starship >/dev/null 2>&1 && command -v curl >/dev/null 2>&1; then
-    curl -sS https://starship.rs/install.sh | sh -s -- -y
+  if command -v starship >/dev/null 2>&1; then
+    return 0
+  fi
+
+  if command -v brew >/dev/null 2>&1; then
+    echo "install.sh: installing Starship with Homebrew"
+    if brew install starship; then
+      return 0
+    fi
+    echo "install.sh: warning: Homebrew could not install Starship; trying the user-local installer" >&2
+  fi
+
+  if ! command -v curl >/dev/null 2>&1; then
+    echo "install.sh: warning: skipped Starship install because curl is unavailable" >&2
+    return 0
+  fi
+
+  mkdir -p "$HOME/.local/bin"
+  echo "install.sh: installing Starship into $HOME/.local/bin"
+  if ! curl -fsSL https://starship.rs/install.sh | sh -s -- --yes --bin-dir "$HOME/.local/bin"; then
+    echo "install.sh: warning: Starship install failed" >&2
   fi
 }
 
@@ -393,7 +412,9 @@ install_fastai() {
   fi
 
   echo "install.sh: installing fastAI with Homebrew"
-  brew install ericwooley/apps/fastai
+  if ! brew install ericwooley/apps/fastai; then
+    echo "install.sh: warning: fastAI install failed" >&2
+  fi
 }
 
 install_proc_man() {
@@ -403,7 +424,14 @@ install_proc_man() {
   fi
 
   echo "install.sh: installing proc-man with Homebrew"
-  brew install --cask ericwooley/apps/proc-man
+  if ! brew install ericwooley/apps/proc-man; then
+    echo "install.sh: warning: proc-man install failed" >&2
+    return 0
+  fi
+
+  if ! proc-man daemon install --now; then
+    echo "install.sh: warning: proc-man installed, but its user service did not start" >&2
+  fi
 }
 
 install_antidote() {
@@ -745,6 +773,12 @@ install_configs() {
 }
 
 main() {
+  if [ "$(id -u)" -eq 0 ]; then
+    echo "install.sh: do not run this installer with sudo" >&2
+    echo "install.sh: run it as your login user: ./install.sh" >&2
+    return 1
+  fi
+
   if confirm "Install Homebrew and dependencies for this machine?"; then
     install_deps
   fi

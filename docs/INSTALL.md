@@ -31,6 +31,9 @@ From the repo root:
 ./install.sh
 ```
 
+Run the installer as your login user. Do not run the full installer with
+`sudo`. The installer requests root access only for required system changes.
+
 The installer asks before installing Homebrew and other dependencies,
 configuring the system timezone, linking config into the home directory, and
 installing the 10-minute zsh config update cron job. If Homebrew setup fails,
@@ -99,9 +102,10 @@ bash build-essential ca-certificates curl file fzf git golang-go gpg gzip lsof p
 ```
 
 It also handles Neovim from the official stable Linux tarball, eza, zoxide,
-starship, Go 1.24.x when the packaged Go is too old, `glow` and `lazygit` into
-`~/.local/bin` when they are missing, `fastAI` and `proc-man` from Homebrew,
-`n`, Node LTS, and Antidote.
+Starship from Homebrew, Go 1.24.x when the packaged Go is too old, `glow` and
+`lazygit` into `~/.local/bin` when they are missing, `fastAI` and `proc-man`
+from Homebrew, `n`, Node LTS, and Antidote. If Homebrew cannot install
+Starship, the official installer places it in `~/.local/bin` without sudo.
 
 After dependency installation, the installer sets the current user's default
 login shell to `zsh` with `chsh` when it is not already set. Log out and back in
@@ -155,10 +159,11 @@ brew install ericwooley/apps/fastai
 ```
 
 [`proc-man`](https://github.com/ericwooley/proc-man) is installed from its
-Homebrew cask:
+Homebrew formula. The installer then starts its user service:
 
 ```sh
-brew install --cask ericwooley/apps/proc-man
+brew install ericwooley/apps/proc-man
+proc-man daemon install --now
 ```
 
 On other Linux distributions, the installer still installs Homebrew when its
