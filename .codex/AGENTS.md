@@ -42,6 +42,22 @@ when interacting with github, you may be on a VM with different access permissio
 
 If I tell you to interact with jira, use the acli cli tool. Only interact with jira when I tell you, do not make updates to jira unless explicitly asked.
 
+# Remote connections and ssh-man
+
+- I connect to remote machines through `ssh-man`.
+- `ssh-man` is a desktop app and CLI that stores SSH servers and tunnel definitions.
+- It creates and monitors SSH local forwards and SOCKS5 proxies.
+- It can reconnect its managed tunnels after connection failures.
+- It can launch an isolated browser profile through a server's SOCKS5 proxy.
+- The desktop app and CLI use the same saved configuration and live sessions.
+- Treat all `ssh-man` connections, tunnels, ports, proxies, and browser profiles as user-owned infrastructure.
+- Use an existing `ssh-man` connection when a task requires access to a remote machine.
+- Do not create, start, or recommend a separate tunnel, proxy, relay, port forward, VPN, or similar connection for me.
+- This ban includes `ssh -L`, `ssh -R`, `ssh -D`, stand-alone SOCKS proxies, and tool-managed port forwards.
+- Do not ask me to connect through an endpoint that an agent created.
+- If `ssh-man` lacks a required connection, describe the required `ssh-man` server or tunnel configuration.
+- Do not change or start an `ssh-man` connection unless I explicitly ask.
+
 
 # Testing / Coding Best Practices
 
