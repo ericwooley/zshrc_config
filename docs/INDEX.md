@@ -33,8 +33,9 @@ functions/                      sourced zsh functions
 scripts/                        executable support scripts
 .config/nvim/                   Neovim config
 .config/starship.toml           Starship prompt config
-.codex/AGENTS.md                global Codex instructions
-.codex/prompts/                 reusable adversarial-review and UI design prompts
+.codex/AGENTS.md                global agent instructions (Codex, Claude, Gemini/Antigravity)
+.codex/prompts/                 reusable review workflow and adversarial-review prompts
 .codex/prompts/reviewers/       role-specific specialist review prompts
+.codex/skills/                  shared agent skills (synced to ~/.agents, ~/.claude, ~/.gemini/config)
 .tmux.conf                      tmux config
 ```

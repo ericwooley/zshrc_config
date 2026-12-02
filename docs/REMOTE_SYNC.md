@@ -82,6 +82,11 @@ After `install.sh` runs, these remote paths are managed:
 ~/.tmux.conf -> ~/.zshrc_config/.tmux.conf
 ~/.config/starship.toml -> ~/.zshrc_config/.config/starship.toml
 ~/.codex/AGENTS.md -> ~/.zshrc_config/.codex/AGENTS.md
+~/.claude/CLAUDE.md -> ~/.zshrc_config/.codex/AGENTS.md
+~/.gemini/GEMINI.md -> ~/.zshrc_config/.codex/AGENTS.md
+~/.agents/skills/<name> -> ~/.zshrc_config/.codex/skills/<name>
+~/.claude/skills/<name> -> ~/.zshrc_config/.codex/skills/<name>
+~/.gemini/config/skills/<name> -> ~/.zshrc_config/.codex/skills/<name>
 ~/.config/nvim -> ~/.zshrc_config/.config/nvim
 ```
 

@@ -417,23 +417,6 @@ install_fastai() {
   fi
 }
 
-install_proc_man() {
-  if ! command -v brew >/dev/null 2>&1; then
-    echo "install.sh: warning: skipped proc-man install because Homebrew is unavailable" >&2
-    return 0
-  fi
-
-  echo "install.sh: installing proc-man with Homebrew"
-  if ! brew install ericwooley/apps/proc-man; then
-    echo "install.sh: warning: proc-man install failed" >&2
-    return 0
-  fi
-
-  if ! proc-man daemon install --now; then
-    echo "install.sh: warning: proc-man installed, but its user service did not start" >&2
-  fi
-}
-
 install_antidote() {
   if [ -r "$HOME/.antidote/antidote.zsh" ]; then
     return 0
@@ -643,21 +626,20 @@ install_deps() {
     else
       prepare_homebrew_dependencies || :
       echo "install.sh: unsupported Linux package manager for automatic dependency install" >&2
-      echo "install.sh: install zsh git curl go tmux fzf ripgrep lsof zoxide eza starship glow lazygit fastAI proc-man multipass manually" >&2
+      echo "install.sh: install zsh git curl go tmux fzf ripgrep lsof zoxide eza starship glow lazygit fastAI multipass manually" >&2
       if ! install_neovim_linux_tarball; then
         echo "install.sh: warning: Neovim tarball install failed; install Neovim manually" >&2
       fi
     fi
   else
     echo "install.sh: unsupported OS for automatic dependency install" >&2
-    echo "install.sh: install zsh git curl go nvim tmux fzf ripgrep lsof zoxide eza starship glow lazygit fastAI proc-man multipass manually" >&2
+    echo "install.sh: install zsh git curl go nvim tmux fzf ripgrep lsof zoxide eza starship glow lazygit fastAI multipass manually" >&2
   fi
 
   install_zoxide
   install_starship
   install_n
   install_fastai
-  install_proc_man
   install_antidote
   set_default_shell_to_zsh
   maybe_install_multipass
@@ -752,6 +734,18 @@ install_configs() {
 
   if [ -f "$repo_dir/.codex/AGENTS.md" ]; then
     link_managed_path "$repo_dir/.codex/AGENTS.md" "$HOME/.codex/AGENTS.md" "Codex global AGENTS.md"
+    link_managed_path "$repo_dir/.codex/AGENTS.md" "$HOME/.claude/CLAUDE.md" "Claude global CLAUDE.md"
+    link_managed_path "$repo_dir/.codex/AGENTS.md" "$HOME/.gemini/GEMINI.md" "Gemini/Antigravity global GEMINI.md"
+  fi
+
+  if [ -d "$repo_dir/.codex/skills" ]; then
+    for skill_dir in "$repo_dir/.codex/skills"/*; do
+      [ -d "$skill_dir" ] || continue
+      skill_name=$(basename "$skill_dir")
+      link_managed_path "$skill_dir" "$HOME/.agents/skills/$skill_name" "shared agent skill $skill_name"
+      link_managed_path "$skill_dir" "$HOME/.claude/skills/$skill_name" "Claude skill $skill_name"
+      link_managed_path "$skill_dir" "$HOME/.gemini/config/skills/$skill_name" "Gemini/Antigravity skill $skill_name"
+    done
   fi
 
   if [ -f "$repo_dir/.tmux.conf" ]; then

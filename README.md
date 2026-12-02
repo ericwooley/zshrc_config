@@ -14,12 +14,8 @@ needed for the `vm*` helpers. Dependency setup also sets your login shell to
 `zsh` when needed. Core tools include:
 
 ```text
-zsh git curl tmux nvim fzf ripgrep lsof zoxide eza starship antidote glow lazygit go fastAI proc-man n node multipass
+zsh git curl tmux nvim fzf ripgrep lsof zoxide eza starship antidote glow lazygit go fastAI n node multipass
 ```
-
-The installer also installs
-[`ericwooley/proc-man`](https://github.com/ericwooley/proc-man) for local process
-management.
 
 ### OpenRouter Key
 
@@ -55,12 +51,11 @@ If that backup already exists, a dated backup name is used instead.
 
 - **zsh**: Antidote-managed plugins, fast completions, flexible aliases, and one-function-per-file helpers.
 - **Starship**: versioned prompt config symlinked into `~/.config/starship.toml`.
-- **Codex instructions**: global planning, incremental checkpoint review,
-  a relevance-sized group of one to three final specialists, incremental
-  follow-ups, and explicit `AQM`/`LQM`/`MQM`/`HQM` review modes, symlinked from
-  this repo into `~/.codex/AGENTS.md`. New conversations default to AQM, which
-  selects no-review, final-only, or full-review behavior from the task's risk,
-  uncertainty, blast radius, and novelty.
+- **Agent instructions & skills**: global engineering, safety, and
+  `FQM`/`LQM`/`MQM`/`HQM` review rules symlinked from this repo into
+  `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md`, and `~/.gemini/GEMINI.md`, plus
+  reusable review prompts in `.codex/prompts/` and shared skills in
+  `.codex/skills/`.
 - **tmux**: mouse support, clipboard-friendly copy mode, current-directory windows/panes, and simple window movement.
 - **Neovim**: lazy.nvim, Telescope, LSP, completion, file tree, statusline, Git signs, LazyGit, formatting, linting, sessions, and which-key. Linux installs use the official stable tarball.
 - **Multipass VMs**: `vmcreate`, `vmconnect`, `vmls`, and `vmrm` create and manage disposable VMs with `~/vms/shared` mounted at `~/shared`.
@@ -92,6 +87,11 @@ These paths are linked from that repo when present:
 ~/.tmux.conf -> ~/.zshrc_config/.tmux.conf
 ~/.config/starship.toml -> ~/.zshrc_config/.config/starship.toml
 ~/.codex/AGENTS.md -> ~/.zshrc_config/.codex/AGENTS.md
+~/.claude/CLAUDE.md -> ~/.zshrc_config/.codex/AGENTS.md
+~/.gemini/GEMINI.md -> ~/.zshrc_config/.codex/AGENTS.md
+~/.agents/skills/<name> -> ~/.zshrc_config/.codex/skills/<name>
+~/.claude/skills/<name> -> ~/.zshrc_config/.codex/skills/<name>
+~/.gemini/config/skills/<name> -> ~/.zshrc_config/.codex/skills/<name>
 ~/.config/nvim -> ~/.zshrc_config/.config/nvim
 ```
 
@@ -178,9 +178,10 @@ scripts/                        executable support scripts
 plugins*.txt                    Antidote plugin lists
 .config/nvim/                   Neovim config
 .config/starship.toml           Starship prompt config
-.codex/AGENTS.md                global Codex instructions
-.codex/prompts/                 reusable adversarial-review and UI design prompts
+.codex/AGENTS.md                global agent instructions (Codex, Claude, Gemini/Antigravity)
+.codex/prompts/                 reusable review workflow and adversarial-review prompts
 .codex/prompts/reviewers/       role-specific specialist review prompts
+.codex/skills/                  shared agent skills (synced to ~/.agents, ~/.claude, ~/.gemini/config)
 .tmux.conf                      tmux config
 .githooks/pre-commit            gitleaks pre-commit hook
 ```

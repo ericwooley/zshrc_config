@@ -417,7 +417,7 @@ zshupdate --fast
 Purpose:
 
 - run `git pull --ff-only` in `${ZSHRC_CONFIG_DIR:-$HOME/.zshrc_config}`
-- refresh managed symlinks for `~/.config/starship.toml` and `~/.codex/AGENTS.md`
+- refresh managed symlinks for `~/.config/starship.toml`, `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md`, `~/.gemini/GEMINI.md`, and shared skills under `.codex/skills/`
 - ask whether to run the updated repo `install.sh`
 - with `--fast`, skip the `install.sh` prompt and installer
 - reload the current shell with `source ~/.zshrc`
@@ -428,8 +428,9 @@ applies to the current shell. If accepted, `install.sh` runs before the reload
 so newly pulled installer changes can apply immediately.
 
 After pulling, `zshupdate` also repairs older hard-linked or stale file targets
-for Starship and global Codex instructions by backing them up and replacing them
-with symlinks to the managed repo paths.
+for Starship and global agent instructions (`~/.codex/AGENTS.md`,
+`~/.claude/CLAUDE.md`, and `~/.gemini/GEMINI.md`) by backing them up and
+replacing them with symlinks to the managed repo paths.
 
 ### `functions/zsh_install_hourly_update_cron.zsh`
 

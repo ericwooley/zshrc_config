@@ -4,7 +4,7 @@ _zshupdate_symlink_managed_file() {
   local target_path="$2"
   local label="$3"
 
-  if [[ ! -f "$source_path" ]]; then
+  if [[ ! -e "$source_path" ]]; then
     return 0
   fi
 
@@ -40,6 +40,35 @@ _zshupdate_refresh_managed_links() {
     "$config_dir/.codex/AGENTS.md" \
     "$HOME/.codex/AGENTS.md" \
     "Codex global AGENTS.md"
+
+  _zshupdate_symlink_managed_file \
+    "$config_dir/.codex/AGENTS.md" \
+    "$HOME/.claude/CLAUDE.md" \
+    "Claude global CLAUDE.md"
+
+  _zshupdate_symlink_managed_file \
+    "$config_dir/.codex/AGENTS.md" \
+    "$HOME/.gemini/GEMINI.md" \
+    "Gemini/Antigravity global GEMINI.md"
+
+  if [[ -d "$config_dir/.codex/skills" ]]; then
+    local skill_dir skill_name
+    for skill_dir in "$config_dir/.codex/skills"/*(N/); do
+      skill_name="${skill_dir:t}"
+      _zshupdate_symlink_managed_file \
+        "$skill_dir" \
+        "$HOME/.agents/skills/$skill_name" \
+        "shared agent skill $skill_name" || return
+      _zshupdate_symlink_managed_file \
+        "$skill_dir" \
+        "$HOME/.claude/skills/$skill_name" \
+        "Claude skill $skill_name" || return
+      _zshupdate_symlink_managed_file \
+        "$skill_dir" \
+        "$HOME/.gemini/config/skills/$skill_name" \
+        "Gemini/Antigravity skill $skill_name" || return
+    done
+  fi
 }
 
 zshupdate() {

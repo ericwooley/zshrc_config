@@ -51,12 +51,19 @@ When config installation is accepted, these paths are managed:
 ~/.config/starship.toml
 ~/.config/nvim/
 ~/.codex/AGENTS.md
+~/.claude/CLAUDE.md
+~/.gemini/GEMINI.md
+~/.agents/skills/<name>
+~/.claude/skills/<name>
+~/.gemini/config/skills/<name>
 ```
 
 `~/.zshrc_config` is the repo checkout. `~/.tmux.conf` and `~/.config/nvim`
 are symlinked from that repo when their source files are present.
-`~/.config/starship.toml` and `~/.codex/AGENTS.md` are symlinked from the repo
-so they keep following the managed paths after Git pulls replace files.
+`~/.config/starship.toml`, `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md`,
+`~/.gemini/GEMINI.md`, and managed skills under `.codex/skills/` are symlinked
+from the repo so they keep following the managed paths after Git pulls replace
+files.
 
 The managed `~/.zshrc` stays intentionally small:
 
@@ -91,7 +98,7 @@ makes `brew` available to the current process and future managed zsh sessions.
 On macOS, Homebrew installs:
 
 ```text
-antidote eza fastAI fzf git glow go lazygit lsof multipass neovim proc-man ripgrep starship tmux zoxide zsh
+antidote eza fastAI fzf git glow go lazygit lsof multipass neovim ripgrep starship tmux zoxide zsh
 ```
 
 On Ubuntu/Debian, the installer continues to use apt for stable dependencies
@@ -103,8 +110,8 @@ bash build-essential ca-certificates curl file fzf git golang-go gpg gzip lsof p
 
 It also handles Neovim from the official stable Linux tarball, eza, zoxide,
 Starship from Homebrew, Go 1.24.x when the packaged Go is too old, `glow` and
-`lazygit` into `~/.local/bin` when they are missing, `fastAI` and `proc-man`
-from Homebrew, `n`, Node LTS, and Antidote. If Homebrew cannot install
+`lazygit` into `~/.local/bin` when they are missing, `fastAI` from Homebrew,
+`n`, Node LTS, and Antidote. If Homebrew cannot install
 Starship, the official installer places it in `~/.local/bin` without sudo.
 
 After dependency installation, the installer sets the current user's default
@@ -156,14 +163,6 @@ That installs a marked root cron job that reruns the tarball installer daily.
 
 ```sh
 brew install ericwooley/apps/fastai
-```
-
-[`proc-man`](https://github.com/ericwooley/proc-man) is installed from its
-Homebrew formula. The installer then starts its user service:
-
-```sh
-brew install ericwooley/apps/proc-man
-proc-man daemon install --now
 ```
 
 On other Linux distributions, the installer still installs Homebrew when its
@@ -256,7 +255,7 @@ backs up unmanaged paths that are in the way, and regenerates Antidote files.
 Remove the managed files:
 
 ```sh
-rm -rf ~/.zshrc_config ~/.config/nvim ~/.config/starship.toml ~/.tmux.conf ~/.codex/AGENTS.md
+rm -rf ~/.zshrc_config ~/.config/nvim ~/.config/starship.toml ~/.tmux.conf ~/.codex/AGENTS.md ~/.claude/CLAUDE.md ~/.gemini/GEMINI.md
 ```
 
 Then restore a previous `.zshrc` backup if desired.
